@@ -1,0 +1,27 @@
+% Scoping Demonstration
+% Run this with STATIC_SCOPING=false (default) and STATIC_SCOPING=true to see the difference
+
+(=== Scoping Test ===) =
+
+% Define a variable in global scope
+/x 100 def
+
+% Define a function that uses x
+/showX { (Value of x: ) print x = } def
+
+(1. Global x:) =
+showX
+
+% Create a new dictionary scope
+(2. In nested scope with x=200:) =
+5 dict begin
+    /x 200 def
+    showX
+    % Dynamic scoping: should print 200 (current scope)
+    % Static scoping: should print 100 (definition scope)
+end
+
+(3. Back in global scope:) =
+showX
+
+(Done!) =

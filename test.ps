@@ -1,0 +1,12 @@
+% Test PostScript program
+% Calculate factorial of 5
+
+/factorial {
+    /n exch def
+    n 1 eq
+    { 1 }
+    { n n 1 sub factorial mul }
+    ifelse
+} def
+
+5 factorial
